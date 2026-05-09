@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #06070b;
+  --bg-elev: #0c0e15;
+  --bg-elev-2: #14171f;
+  --border: #1f2330;
+  --border-strong: #2a2f40;
+  --fg: #e6edf3;
+  --fg-muted: #8b95a5;
+  --fg-faint: #5a6473;
+  --accent: #7c5cff;          /* electric purple — voice / AI */
+  --accent-2: #2dd4bf;          /* teal — Solana-ish, success */
+  --warn: #d4a73c;
+  --danger: #e5484d;
+  --info: #4f86e5;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-bg-elev-2: var(--bg-elev-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --font-sans: var(--font-geist-sans, ui-sans-serif, system-ui);
+  --font-mono: var(--font-geist-mono, ui-monospace, "JetBrains Mono", monospace);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: rgba(124, 92, 255, 0.35);
+}
+
+/* Subtle background gradient — voice / agent feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(124, 92, 255, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(45, 212, 191, 0.08), transparent 70%);
+  z-index: -1;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4554;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Listening pulse — slow halo around the mic when active */
+@keyframes listen-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.45); }
+  50%      { box-shadow: 0 0 0 18px rgba(124, 92, 255, 0); }
+}
+.listen-pulse {
+  animation: listen-pulse 1.6s ease-in-out infinite;
+}
+
+/* Speaking ripple — faster, teal */
+@keyframes speak-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.6); }
+  50%      { box-shadow: 0 0 0 14px rgba(45, 212, 191, 0); }
+}
+.speak-pulse {
+  animation: speak-pulse 0.9s ease-in-out infinite;
+}
+
+/* Transcript fade-in for new lines */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fade-in 0.25s ease-out;
 }
